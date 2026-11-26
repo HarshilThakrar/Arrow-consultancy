@@ -221,12 +221,16 @@ const Navbar = () => {
         </div>
 
         {/* Right side: 3-line Hamburger Menu Toggle Button */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-4 relative z-[101]">
           <button
             type="button"
-            onClick={() => setIsOpen(true)}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              setIsOpen((prev) => !prev);
+            }}
             aria-label="Open navigation menu"
-            className="w-12 h-12 rounded-full border border-white/20 bg-black/40 hover:bg-[#b89565] active:bg-[#b89565] hover:border-[#b89565] hover:text-black text-white flex items-center justify-center transition-all duration-300 backdrop-blur-md cursor-pointer group shadow-sm active:scale-95 touch-manipulation"
+            className="w-12 h-12 rounded-full border border-white/20 bg-black/40 hover:bg-[#b89565] active:bg-[#b89565] hover:border-[#b89565] hover:text-black text-white flex items-center justify-center transition-all duration-300 backdrop-blur-md cursor-pointer group shadow-sm active:scale-95 touch-manipulation select-none"
           >
             <div className="flex flex-col gap-1 w-4 items-center pointer-events-none">
               <span className="w-full h-0.5 bg-current transition-all duration-300" />
