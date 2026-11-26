@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import BackgroundVideo from "../components/BackgroundVideo";
+import CTASection from "../components/CTASection";
 import { fetchApi } from "../lib/api";
 import { 
   ArrowUpRight, 
@@ -338,30 +339,8 @@ export default function ProjectsPage() {
         )}
       </AnimatePresence>
 
-      {/* 4. CASE STUDY ACTION BANNER (GOLD & WHITE THEME) */}
-      <section className="py-20 bg-[#f3efe8] border-t border-[#b89565]/25 text-center">
-        <div className="max-w-4xl mx-auto px-6">
-          <span className="text-xs font-bold tracking-[0.2em] text-[#a07c48] uppercase block mb-2">
-            PROJECT FEASIBILITY & CONSULTING
-          </span>
-          <h2
-            className="text-3xl sm:text-4xl font-bold text-zinc-950 mb-3"
-            style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-          >
-            Planning your next landmark tower or commercial hub?
-          </h2>
-          <p className="text-zinc-600 text-sm max-w-xl mx-auto mb-8">
-            Connect with our lead structural consultants for preliminary sizing, code validation, and value engineering.
-          </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg bg-gradient-to-r from-[#b89565] to-[#a07c48] hover:from-[#a07c48] hover:to-[#8d6935] text-white font-bold text-xs uppercase tracking-widest transition-all shadow-lg shadow-[#b89565]/20 hover:scale-105"
-          >
-            <span>Request Preliminary Feasibility</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </Link>
-        </div>
-      </section>
+      {/* 4. CTA Section */}
+      <CTASection />
 
       <Footer />
     </div>
