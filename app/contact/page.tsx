@@ -141,8 +141,8 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-zinc-950 mb-1">Email Direct</h4>
-                    <a href="mailto:contact@arrowasc.com" className="text-xs font-semibold text-zinc-900 hover:text-[#a07c48] transition-colors block">
-                      contact@arrowasc.com
+                    <a href="mailto:design@arrowasc.com" className="text-xs font-semibold text-zinc-900 hover:text-[#a07c48] transition-colors block">
+                      design@arrowasc.com
                     </a>
                     <span className="text-[11px] text-zinc-500 block mt-0.5">24-hour response turnaround</span>
                   </div>
