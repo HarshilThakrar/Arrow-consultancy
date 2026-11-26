@@ -27,13 +27,13 @@ const Footer = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
         
         {/* Main 4-Column Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-10 pb-14">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-10 pb-14 text-center md:text-left">
           
           {/* Column 1: Brand Info & Social Icons (4 cols) */}
-          <div className="lg:col-span-4 space-y-5">
+          <div className="lg:col-span-4 space-y-5 flex flex-col items-center md:items-start">
             {/* Logo */}
             <Link href="/" className="inline-block group">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center justify-center md:justify-start gap-3">
                 <img 
                   src="/assets/logo/arrow-logo.png" 
                   alt="Arrow Consultancy Logo" 
@@ -43,12 +43,12 @@ const Footer = () => {
             </Link>
 
             {/* Description */}
-            <p className="text-zinc-600 text-xs sm:text-[13px] leading-relaxed max-w-sm font-normal">
+            <p className="text-zinc-600 text-xs sm:text-[13px] leading-relaxed max-w-sm font-normal text-center md:text-left mx-auto md:mx-0">
               A trusted consulting partner in structural engineering, post-tensioning and construction solutions. We help build stronger, safer and future-ready structures across industries.
             </p>
 
             {/* Social Media Rounded Square Icons (White & Gold Luxury) */}
-            <div className="flex items-center gap-3 pt-2">
+            <div className="flex items-center justify-center md:justify-start gap-3 pt-2">
               {/* LinkedIn */}
               <a
                 href="https://www.linkedin.com/company/arrow-structural-consultants/"
@@ -89,10 +89,10 @@ const Footer = () => {
           </div>
 
           {/* Column 2: Quick Links (2.5 cols) */}
-          <div className="lg:col-span-2 lg:pl-2">
-            <div className="mb-6">
+          <div className="lg:col-span-2 lg:pl-2 flex flex-col items-center md:items-start">
+            <div className="mb-6 flex flex-col items-center md:items-start">
               <h4 
-                className="text-sm font-bold text-zinc-950 tracking-wider uppercase"
+                className="text-sm font-bold text-zinc-950 tracking-wider uppercase text-center md:text-left"
                 style={{ fontFamily: "'Montserrat', sans-serif" }}
               >
                 Quick Links
@@ -100,7 +100,7 @@ const Footer = () => {
               <div className="w-8 h-[2px] bg-[#b89565] mt-2" />
             </div>
 
-            <ul className="space-y-2.5 text-xs sm:text-[13px] text-zinc-600 font-medium">
+            <ul className="space-y-2.5 text-xs sm:text-[13px] text-zinc-600 font-medium flex flex-col items-center md:items-start">
               {[
                 { title: 'Home', href: '/' },
                 { title: 'About Us', href: '/about' },
@@ -124,10 +124,10 @@ const Footer = () => {
           </div>
 
           {/* Column 3: Our Services (3 cols) */}
-          <div className="lg:col-span-3 lg:pl-2">
-            <div className="mb-6">
+          <div className="lg:col-span-3 lg:pl-2 flex flex-col items-center md:items-start">
+            <div className="mb-6 flex flex-col items-center md:items-start">
               <h4 
-                className="text-sm font-bold text-zinc-950 tracking-wider uppercase"
+                className="text-sm font-bold text-zinc-950 tracking-wider uppercase text-center md:text-left"
                 style={{ fontFamily: "'Montserrat', sans-serif" }}
               >
                 Our Services
@@ -135,7 +135,7 @@ const Footer = () => {
               <div className="w-8 h-[2px] bg-[#b89565] mt-2" />
             </div>
 
-            <ul className="space-y-2.5 text-xs sm:text-[13px] text-zinc-600 font-medium">
+            <ul className="space-y-2.5 text-xs sm:text-[13px] text-zinc-600 font-medium flex flex-col items-center md:items-start">
               {[
                 'Structural Consultancy',
                 'Post-Tensioning Solutions',
@@ -158,10 +158,10 @@ const Footer = () => {
           </div>
 
           {/* Column 4: Get in Touch (3 cols) */}
-          <div className="lg:col-span-3">
-            <div className="mb-6">
+          <div className="lg:col-span-3 flex flex-col items-center md:items-start">
+            <div className="mb-6 flex flex-col items-center md:items-start">
               <h4 
-                className="text-sm font-bold text-zinc-950 tracking-wider uppercase"
+                className="text-sm font-bold text-zinc-950 tracking-wider uppercase text-center md:text-left"
                 style={{ fontFamily: "'Montserrat', sans-serif" }}
               >
                 Get in Touch
@@ -169,9 +169,9 @@ const Footer = () => {
               <div className="w-8 h-[2px] bg-[#b89565] mt-2" />
             </div>
 
-            <div className="space-y-4 text-xs sm:text-[13px] text-zinc-700">
+            <div className="space-y-4 text-xs sm:text-[13px] text-zinc-700 flex flex-col items-center md:items-start">
               {/* Phone */}
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 justify-center md:justify-start">
                 <div className="w-8 h-8 rounded-lg bg-white border border-[#b89565]/40 flex items-center justify-center text-[#a07c48] shrink-0 shadow-2xs">
                   <Phone className="w-3.5 h-3.5" />
                 </div>
@@ -181,7 +181,7 @@ const Footer = () => {
               </div>
 
               {/* Email */}
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 justify-center md:justify-start">
                 <div className="w-8 h-8 rounded-lg bg-white border border-[#b89565]/40 flex items-center justify-center text-[#a07c48] shrink-0 shadow-2xs">
                   <Mail className="w-3.5 h-3.5" />
                 </div>
@@ -191,11 +191,11 @@ const Footer = () => {
               </div>
 
               {/* Address */}
-              <div className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-lg bg-white border border-[#b89565]/40 flex items-center justify-center text-[#a07c48] shrink-0 mt-0.5 shadow-2xs">
+              <div className="flex items-start gap-3 justify-center md:justify-start text-center md:text-left">
+                <div className="w-8 h-8 rounded-lg bg-white border border-[#b89565]/40 flex items-center justify-center text-[#a07c48] shrink-0 mt-0.5 shadow-2xs mx-auto md:mx-0">
                   <MapPin className="w-3.5 h-3.5" />
                 </div>
-                <span className="leading-relaxed font-normal text-zinc-600 max-w-xs">
+                <span className="leading-relaxed font-normal text-zinc-600 max-w-xs text-center md:text-left">
                   G-126, Jay Ganesh Samrajya, Spine Rd, near Pune - Nashik Highway, Sector No. 3, Bhosari, Pimpri-Chinchwad, Maharashtra 411039
                 </span>
               </div>
