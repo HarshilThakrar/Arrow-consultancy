@@ -47,10 +47,10 @@ const CTASection = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           
           {/* Left Column: Content & Controls (7 Columns) */}
-          <div className="lg:col-span-7 flex flex-col justify-center text-left">
+          <div className="lg:col-span-7 flex flex-col justify-center items-center text-center lg:items-start lg:text-left">
             
             {/* Top Tag: LET'S BUILD TOGETHER —— */}
-            <div className="flex items-center gap-3 mb-4">
+            <div className="flex items-center justify-center lg:justify-start gap-3 mb-4">
               <span className="text-xs sm:text-[13px] font-bold tracking-[0.25em] text-[#b89565] uppercase">
                 LET&apos;S BUILD TOGETHER
               </span>
@@ -66,15 +66,15 @@ const CTASection = () => {
             </h2>
 
             {/* Description */}
-            <p className="text-zinc-600 text-sm sm:text-base md:text-[17px] leading-relaxed mb-8 font-normal max-w-xl">
+            <p className="text-zinc-600 text-sm sm:text-base md:text-[17px] leading-relaxed mb-8 font-normal max-w-xl mx-auto lg:mx-0">
               From concept to construction, Arrow Consultancy is here to turn your vision into a well-designed, functional, and lasting space.
             </p>
 
             {/* 3 Value Badges */}
-            <div className="flex flex-wrap items-center gap-6 sm:gap-8 mb-10 pb-2">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-6 sm:gap-8 mb-10 pb-2">
               
               {/* Badge 1: Expert Consultation */}
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 text-left">
                 <div className="text-[#b89565] shrink-0">
                   <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v2z" />
@@ -92,7 +92,7 @@ const CTASection = () => {
               <div className="hidden sm:block w-[1px] h-8 bg-zinc-300" />
 
               {/* Badge 2: Tailored Designs */}
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 text-left">
                 <div className="text-[#b89565] shrink-0">
                   <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                     <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
@@ -110,7 +110,7 @@ const CTASection = () => {
               <div className="hidden sm:block w-[1px] h-8 bg-zinc-300" />
 
               {/* Badge 3: On-Time Execution */}
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 text-left">
                 <div className="text-[#b89565] shrink-0">
                   <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M8 2v4" />
@@ -130,10 +130,10 @@ const CTASection = () => {
             </div>
 
             {/* Action Buttons matching reference */}
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 w-full">
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#b89565] to-[#a37e50] text-white font-semibold text-xs sm:text-sm tracking-wide shadow-md shadow-[#b89565]/25 hover:shadow-lg hover:scale-[1.02] transition-all duration-300 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#b89565] to-[#a37e50] text-white font-semibold text-xs sm:text-sm tracking-wide shadow-md shadow-[#b89565]/25 hover:shadow-lg hover:scale-[1.02] transition-all duration-300 cursor-pointer w-full sm:w-auto"
               >
                 <span>Get in Touch</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -141,7 +141,7 @@ const CTASection = () => {
 
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl border border-[#b89565] bg-white hover:bg-[#b89565]/5 text-zinc-900 font-medium text-xs sm:text-sm tracking-wide transition-all duration-300 shadow-xs cursor-pointer"
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl border border-[#b89565] bg-white hover:bg-[#b89565]/5 text-zinc-900 font-medium text-xs sm:text-sm tracking-wide transition-all duration-300 shadow-xs cursor-pointer w-full sm:w-auto"
               >
                 <Calendar className="w-4 h-4 text-[#b89565]" />
                 <span>Schedule a Consultation</span>
