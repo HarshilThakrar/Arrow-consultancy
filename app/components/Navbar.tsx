@@ -51,11 +51,10 @@ const Navbar = () => {
     <>
       {/* Fullscreen Overlay Backdrop */}
       <div
-        className={`fixed inset-0 z-[99998] transition-opacity duration-500 ease-in-out ${
-          isOpen
-            ? 'opacity-100 pointer-events-auto bg-black/60 backdrop-blur-md'
-            : 'opacity-0 pointer-events-none bg-black/0 backdrop-blur-none'
-        }`}
+        className={`fixed inset-0 z-[99998] transition-opacity duration-500 ease-in-out ${isOpen
+          ? 'opacity-100 pointer-events-auto bg-black/60 backdrop-blur-md'
+          : 'opacity-0 pointer-events-none bg-black/0 backdrop-blur-none'
+          }`}
         onClick={() => setIsOpen(false)}
         aria-hidden="true"
       />
@@ -65,9 +64,8 @@ const Navbar = () => {
         role="dialog"
         aria-modal="true"
         aria-label="Navigation drawer"
-        className={`fixed top-0 right-0 bottom-0 z-[99999] h-[100dvh] max-h-[100dvh] w-full sm:w-[85vw] md:w-[68vw] lg:w-[50vw] xl:w-[45vw] bg-[#fbf9f6] text-zinc-900 shadow-[-30px_0_70px_rgba(0,0,0,0.5)] transition-transform duration-500 ease-out flex flex-col justify-between overflow-hidden ${
-          isOpen ? 'translate-x-0' : 'translate-x-full pointer-events-none'
-        }`}
+        className={`fixed top-0 right-0 bottom-0 z-[99999] h-[100dvh] max-h-[100dvh] w-full sm:w-[85vw] md:w-[68vw] lg:w-[50vw] xl:w-[45vw] bg-[#fbf9f6] text-zinc-900 shadow-[-30px_0_70px_rgba(0,0,0,0.5)] transition-transform duration-500 ease-out flex flex-col justify-between overflow-hidden ${isOpen ? 'translate-x-0' : 'translate-x-full pointer-events-none'
+          }`}
         style={{
           borderTopLeftRadius: 'clamp(0px, 15vw, 140px)',
           borderBottomLeftRadius: 'clamp(0px, 15vw, 140px)',
@@ -114,7 +112,7 @@ const Navbar = () => {
         </div>
 
         {/* Navigation Items List */}
-        <div className="relative z-10 flex-1 min-h-0 flex flex-col justify-start sm:justify-center px-5 sm:pl-28 md:pl-32 sm:pr-14 pt-2 sm:py-2 pb-1 overflow-y-auto">
+        <div className="relative z-10 flex-1 min-h-0 flex flex-col justify-center px-5 sm:pl-28 md:pl-32 sm:pr-14 py-2 sm:py-2 overflow-y-auto">
           <div className="flex flex-col divide-y divide-[#b89565]/20">
             {navItems.map((item) => {
               const isActive = pathname === item.href;
@@ -128,14 +126,13 @@ const Navbar = () => {
                   onClick={() => setIsOpen(false)}
                   onMouseEnter={() => setHoveredId(item.id)}
                   onMouseLeave={() => setHoveredId(null)}
-                  className="group py-2 sm:py-3.5 flex items-center justify-between transition-all duration-300 cursor-pointer touch-manipulation"
+                  className="group py-2.5 sm:py-3.5 flex items-center justify-between transition-all duration-300 cursor-pointer touch-manipulation"
                 >
                   <div className="flex items-baseline gap-3 sm:gap-6">
                     {/* Item Number */}
                     <span
-                      className={`text-xs sm:text-sm font-mono tracking-wider transition-colors duration-300 ${
-                        isHighlighted ? 'text-[#b89565] font-semibold' : 'text-zinc-400'
-                      }`}
+                      className={`text-xs sm:text-sm font-mono tracking-wider transition-colors duration-300 ${isHighlighted ? 'text-[#b89565] font-semibold' : 'text-zinc-400'
+                        }`}
                     >
                       {item.number}
                     </span>
@@ -143,9 +140,8 @@ const Navbar = () => {
                     {/* Title */}
                     <div>
                       <h2
-                        className={`text-lg sm:text-3xl md:text-[30px] font-bold tracking-tight transition-all duration-300 leading-tight ${
-                          isHighlighted ? 'text-[#b89565]' : 'text-zinc-900 group-hover:text-zinc-700'
-                        }`}
+                        className={`text-xl sm:text-3xl md:text-[30px] font-bold tracking-tight transition-all duration-300 leading-tight ${isHighlighted ? 'text-[#b89565]' : 'text-zinc-900 group-hover:text-zinc-700'
+                          }`}
                         style={{ fontFamily: "'Montserrat', sans-serif" }}
                       >
                         {item.title}
@@ -162,11 +158,10 @@ const Navbar = () => {
                     )}
 
                     <div
-                      className={`w-6 h-6 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all duration-300 ${
-                        isHighlighted
-                          ? 'border border-[#b89565] text-[#b89565] bg-[#b89565]/10'
-                          : 'border border-zinc-200/90 text-zinc-400 bg-white/70 group-hover:border-[#b89565]/40 group-hover:text-zinc-600'
-                      }`}
+                      className={`w-6 h-6 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all duration-300 ${isHighlighted
+                        ? 'border border-[#b89565] text-[#b89565] bg-[#b89565]/10'
+                        : 'border border-zinc-200/90 text-zinc-400 bg-white/70 group-hover:border-[#b89565]/40 group-hover:text-zinc-600'
+                        }`}
                     >
                       <ArrowUpRight className="w-3 h-3 sm:w-4 sm:h-4" />
                     </div>
@@ -178,7 +173,7 @@ const Navbar = () => {
         </div>
 
         {/* Panel Footer / Inquiry Card */}
-        <div className="relative z-10 shrink-0 px-5 sm:pl-28 md:pl-32 sm:pr-14 pb-5 sm:pb-8 pt-1">
+        <div className="relative z-10 shrink-0 px-5 sm:pl-28 md:pl-32 sm:pr-14 pb-5 sm:pb-8 pt-2">
           <div className="bg-white/95 border border-zinc-200/80 rounded-xl sm:rounded-2xl p-3 sm:p-5 flex items-center justify-between gap-3 shadow-xs">
             <div className="min-w-0 pr-1">
               <p className="text-[9px] sm:text-[10px] font-semibold text-[#b89565] uppercase tracking-widest truncate">
@@ -205,14 +200,14 @@ const Navbar = () => {
   return (
     <>
       {/* Top Navbar Header */}
-      <nav className="absolute top-0 w-full z-[100] flex items-center justify-between px-4 sm:px-12 md:px-20 py-2 sm:py-4 text-sm font-medium tracking-wider text-white pointer-events-auto">
+      <nav className="absolute top-0 w-full z-[100] flex items-center justify-between px-6 sm:px-12 md:px-20 py-5 sm:py-6 text-sm font-medium tracking-wider text-white pointer-events-auto">
         {/* Left: Favicon Mark Logo */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          <Link href="/" className="group flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-3">
+          <Link href="/" className="group flex items-center gap-3">
             <img
               src="/assets/logo/favicon.png"
               alt="Arrow Logo Icon"
-              className="h-6 sm:h-9 md:h-10 w-auto object-contain cursor-pointer transition-transform duration-300 group-hover:scale-105"
+              className="h-10 sm:h-12 w-auto object-contain cursor-pointer transition-transform duration-300 group-hover:scale-105"
             />
             <span className="hidden sm:inline-block font-semibold tracking-wider text-base text-zinc-100 uppercase">
               Arrow <span className="text-[#b89565] font-light">Consultants</span>
@@ -230,9 +225,9 @@ const Navbar = () => {
               setIsOpen((prev) => !prev);
             }}
             aria-label="Open navigation menu"
-            className="w-8 h-8 sm:w-11 sm:h-11 rounded-full border border-white/20 bg-black/40 hover:bg-[#b89565] active:bg-[#b89565] hover:border-[#b89565] hover:text-black text-white flex items-center justify-center transition-all duration-300 backdrop-blur-md cursor-pointer group shadow-sm active:scale-95 touch-manipulation select-none"
+            className="w-12 h-12 rounded-full border border-white/20 bg-black/40 hover:bg-[#b89565] active:bg-[#b89565] hover:border-[#b89565] hover:text-black text-white flex items-center justify-center transition-all duration-300 backdrop-blur-md cursor-pointer group shadow-sm active:scale-95 touch-manipulation select-none"
           >
-            <div className="flex flex-col gap-0.5 sm:gap-1 w-3 sm:w-4 items-center pointer-events-none">
+            <div className="flex flex-col gap-1 w-4 items-center pointer-events-none">
               <span className="w-full h-0.5 bg-current transition-all duration-300" />
               <span className="w-full h-0.5 bg-current transition-all duration-300" />
               <span className="w-full h-0.5 bg-current transition-all duration-300" />
