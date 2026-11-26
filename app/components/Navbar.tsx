@@ -114,7 +114,7 @@ const Navbar = () => {
         </div>
 
         {/* Navigation Items List */}
-        <div className="relative z-10 flex-1 min-h-0 flex flex-col justify-center px-5 sm:pl-28 md:pl-32 sm:pr-14 py-2 sm:py-2 overflow-y-auto">
+        <div className="relative z-10 flex-1 min-h-0 flex flex-col justify-start sm:justify-center px-5 sm:pl-28 md:pl-32 sm:pr-14 pt-2 sm:py-2 pb-1 overflow-y-auto">
           <div className="flex flex-col divide-y divide-[#b89565]/20">
             {navItems.map((item) => {
               const isActive = pathname === item.href;
@@ -128,7 +128,7 @@ const Navbar = () => {
                   onClick={() => setIsOpen(false)}
                   onMouseEnter={() => setHoveredId(item.id)}
                   onMouseLeave={() => setHoveredId(null)}
-                  className="group py-2.5 sm:py-3.5 flex items-center justify-between transition-all duration-300 cursor-pointer touch-manipulation"
+                  className="group py-2 sm:py-3.5 flex items-center justify-between transition-all duration-300 cursor-pointer touch-manipulation"
                 >
                   <div className="flex items-baseline gap-3 sm:gap-6">
                     {/* Item Number */}
@@ -143,7 +143,7 @@ const Navbar = () => {
                     {/* Title */}
                     <div>
                       <h2
-                        className={`text-xl sm:text-3xl md:text-[30px] font-bold tracking-tight transition-all duration-300 leading-tight ${
+                        className={`text-lg sm:text-3xl md:text-[30px] font-bold tracking-tight transition-all duration-300 leading-tight ${
                           isHighlighted ? 'text-[#b89565]' : 'text-zinc-900 group-hover:text-zinc-700'
                         }`}
                         style={{ fontFamily: "'Montserrat', sans-serif" }}
@@ -178,7 +178,7 @@ const Navbar = () => {
         </div>
 
         {/* Panel Footer / Inquiry Card */}
-        <div className="relative z-10 shrink-0 px-5 sm:pl-28 md:pl-32 sm:pr-14 pb-5 sm:pb-8 pt-2">
+        <div className="relative z-10 shrink-0 px-5 sm:pl-28 md:pl-32 sm:pr-14 pb-5 sm:pb-8 pt-1">
           <div className="bg-white/95 border border-zinc-200/80 rounded-xl sm:rounded-2xl p-3 sm:p-5 flex items-center justify-between gap-3 shadow-xs">
             <div className="min-w-0 pr-1">
               <p className="text-[9px] sm:text-[10px] font-semibold text-[#b89565] uppercase tracking-widest truncate">
