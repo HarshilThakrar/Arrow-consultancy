@@ -310,79 +310,165 @@ export default function ServicesPage() {
               - Right side (7 cols): Active service's full details, photo banner, software, code standards & deliverables! */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
 
-            {/* LEFT SIDE: Vertical Services Stack */}
+            {/* LEFT SIDE: Vertical Services Stack (with mobile inline expandable drawer) */}
             <div className="lg:col-span-5 flex flex-col gap-3">
               {servicesList.map((service) => {
                 const isActive = selectedServiceId === service.id;
                 const IconComponent = service.icon;
 
                 return (
-                  <div
-                    key={service.id}
-                    onMouseEnter={() => setSelectedServiceId(service.id)}
-                    onClick={() => setSelectedServiceId(service.id)}
-                    className={`group relative p-4 rounded-2xl cursor-pointer transition-all duration-300 flex items-center justify-between border ${
-                      isActive
-                        ? "bg-white border-[#b89565] shadow-lg shadow-[#b89565]/15 scale-[1.02]"
-                        : "bg-white/70 hover:bg-white border-zinc-200/90 hover:border-[#b89565]/50 shadow-2xs"
-                    }`}
-                  >
-                    {/* Active Golden Left Indicator Bar */}
-                    <div 
-                      className={`absolute left-0 top-3 bottom-3 w-1 rounded-r bg-[#b89565] transition-opacity duration-300 ${
-                        isActive ? "opacity-100" : "opacity-0 group-hover:opacity-60"
-                      }`}
-                    />
-
-                    <div className="flex items-center gap-3.5 pl-2 min-w-0">
-                      {/* Icon */}
-                      <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 p-2.5 transition-all duration-300 ${
+                  <div key={service.id} className="flex flex-col">
+                    <div
+                      onMouseEnter={() => setSelectedServiceId(service.id)}
+                      onClick={() => {
+                        // On mobile, clicking toggles or selects
+                        setSelectedServiceId(service.id);
+                      }}
+                      className={`group relative p-4 rounded-2xl cursor-pointer transition-all duration-300 flex items-center justify-between border ${
                         isActive
-                          ? "bg-gradient-to-br from-[#b89565] to-[#8d6935] text-white shadow-md shadow-[#b89565]/25"
-                          : "bg-[#faf6ee] text-[#b89565] border border-[#b89565]/25 group-hover:bg-[#b89565] group-hover:text-white"
+                          ? "bg-white border-[#b89565] shadow-lg shadow-[#b89565]/15 scale-[1.01] lg:scale-[1.02]"
+                          : "bg-white/70 hover:bg-white border-zinc-200/90 hover:border-[#b89565]/50 shadow-2xs"
+                      }`}
+                    >
+                      {/* Active Golden Left Indicator Bar */}
+                      <div 
+                        className={`absolute left-0 top-3 bottom-3 w-1 rounded-r bg-[#b89565] transition-opacity duration-300 ${
+                          isActive ? "opacity-100" : "opacity-0 group-hover:opacity-60"
+                        }`}
+                      />
+
+                      <div className="flex items-center gap-3.5 pl-2 min-w-0">
+                        {/* Icon */}
+                        <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 p-2.5 transition-all duration-300 ${
+                          isActive
+                            ? "bg-gradient-to-br from-[#b89565] to-[#8d6935] text-white shadow-md shadow-[#b89565]/25"
+                            : "bg-[#faf6ee] text-[#b89565] border border-[#b89565]/25 group-hover:bg-[#b89565] group-hover:text-white"
+                        }`}>
+                          {service.imageIcon ? (
+                            <img
+                              src={service.imageIcon}
+                              alt={service.title}
+                              className={`w-full h-full object-contain ${isActive ? "brightness-0 invert" : "group-hover:brightness-0 group-hover:invert"}`}
+                            />
+                          ) : (
+                            <IconComponent className="w-5 h-5 stroke-[1.8]" />
+                          )}
+                        </div>
+
+                        {/* Title & Number */}
+                        <div className="min-w-0">
+                          <span className={`text-[10px] font-mono font-bold block mb-0.5 ${isActive ? "text-[#b89565]" : "text-zinc-400"}`}>
+                            DISCIPLINE {service.number}
+                          </span>
+                          <h4 
+                            className={`text-sm sm:text-base font-bold tracking-tight truncate transition-colors ${
+                              isActive ? "text-[#b89565]" : "text-zinc-900 group-hover:text-[#b89565]"
+                            }`}
+                            style={{ fontFamily: "'Montserrat', sans-serif" }}
+                          >
+                            {service.title}
+                          </h4>
+                        </div>
+                      </div>
+
+                      {/* Right Arrow / Dropdown Indicator */}
+                      <div className={`w-7 h-7 rounded-full flex items-center justify-center transition-all duration-300 shrink-0 ${
+                        isActive 
+                          ? "bg-[#b89565] text-white lg:translate-x-1 rotate-90 lg:rotate-0" 
+                          : "text-zinc-400 border border-zinc-200 group-hover:border-[#b89565]/40 group-hover:text-[#b89565]"
                       }`}>
-                        {service.imageIcon ? (
-                          <img
-                            src={service.imageIcon}
-                            alt={service.title}
-                            className={`w-full h-full object-contain ${isActive ? "brightness-0 invert" : "group-hover:brightness-0 group-hover:invert"}`}
-                          />
-                        ) : (
-                          <IconComponent className="w-5 h-5 stroke-[1.8]" />
-                        )}
+                        <ArrowRight className="w-3.5 h-3.5" />
                       </div>
+                    </div>
 
-                      {/* Title & Number */}
-                      <div className="min-w-0">
-                        <span className={`text-[10px] font-mono font-bold block mb-0.5 ${isActive ? "text-[#b89565]" : "text-zinc-400"}`}>
-                          DISCIPLINE {service.number}
-                        </span>
-                        <h4 
-                          className={`text-sm sm:text-base font-bold tracking-tight truncate transition-colors ${
-                            isActive ? "text-[#b89565]" : "text-zinc-900 group-hover:text-[#b89565]"
-                          }`}
-                          style={{ fontFamily: "'Montserrat', sans-serif" }}
+                    {/* MOBILE-ONLY INLINE EXPANDABLE DESCRIPTION ACCORDION */}
+                    <AnimatePresence>
+                      {isActive && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{ duration: 0.3 }}
+                          className="lg:hidden overflow-hidden mt-2 mb-3 bg-[#faf8f5] border border-[#b89565]/35 rounded-2xl p-4 shadow-sm"
                         >
-                          {service.title}
-                        </h4>
-                      </div>
-                    </div>
+                          {/* Image Banner */}
+                          <div className="relative w-full h-44 rounded-xl overflow-hidden mb-3 border border-[#b89565]/20 bg-zinc-900">
+                            <img
+                              src={service.image}
+                              alt={service.title}
+                              className="w-full h-full object-cover"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                            <div className="absolute bottom-2.5 left-3 text-white">
+                              <span className="text-[10px] font-mono tracking-wider text-[#e5c58a] uppercase block">
+                                {service.codeStandard}
+                              </span>
+                              <h5 className="text-base font-bold text-white uppercase">
+                                {service.title}
+                              </h5>
+                            </div>
+                          </div>
 
-                    {/* Right Arrow Indicator */}
-                    <div className={`w-7 h-7 rounded-full flex items-center justify-center transition-all duration-300 shrink-0 ${
-                      isActive 
-                        ? "bg-[#b89565] text-white translate-x-1" 
-                        : "text-zinc-400 border border-zinc-200 group-hover:border-[#b89565]/40 group-hover:text-[#b89565]"
-                    }`}>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </div>
+                          {/* Full Description */}
+                          <p className="text-zinc-700 text-xs leading-relaxed mb-3 font-normal">
+                            {service.fullDesc}
+                          </p>
+
+                          {/* Specifications Box */}
+                          <div className="grid grid-cols-1 gap-2 p-3 rounded-xl bg-white border border-[#b89565]/20 mb-3 text-xs">
+                            <div>
+                              <span className="text-[9px] font-mono uppercase tracking-wider text-[#a07c48] block font-semibold">
+                                DESIGN SOFTWARE
+                              </span>
+                              <p className="font-bold text-zinc-900 text-xs">
+                                {service.software}
+                              </p>
+                            </div>
+                            <div>
+                              <span className="text-[9px] font-mono uppercase tracking-wider text-[#a07c48] block font-semibold">
+                                CODE STANDARDS
+                              </span>
+                              <p className="font-bold text-zinc-900 text-xs">
+                                {service.codeStandard}
+                              </p>
+                            </div>
+                          </div>
+
+                          {/* Key Deliverables */}
+                          <div className="space-y-1.5 pt-1">
+                            <span className="text-[10px] font-mono uppercase tracking-wider text-[#a07c48] block font-semibold">
+                              KEY DELIVERABLES
+                            </span>
+                            <div className="grid grid-cols-1 gap-1.5">
+                              {service.deliverables.slice(0, 4).map((deliv, idx) => (
+                                <div key={idx} className="flex items-center gap-2 text-xs text-zinc-700">
+                                  <CheckCircle2 className="w-3.5 h-3.5 text-[#b89565] shrink-0" />
+                                  <span>{deliv}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          {/* Action Button */}
+                          <div className="mt-4 pt-2 border-t border-zinc-200">
+                            <Link
+                              href="/contact"
+                              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#b89565] text-white text-xs font-semibold tracking-wide"
+                            >
+                              <span>Inquire for {service.title}</span>
+                              <ArrowRight className="w-3.5 h-3.5" />
+                            </Link>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
                 );
               })}
             </div>
 
-            {/* RIGHT SIDE: Dedicated Detail View Card (Dynamic smooth update on hover) */}
-            <div className="lg:col-span-7 sticky top-28 z-20">
+            {/* RIGHT SIDE: Dedicated Detail View Card (Hidden on mobile, Visible on lg screens) */}
+            <div className="hidden lg:block lg:col-span-7 sticky top-28 z-20">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeService.id}
