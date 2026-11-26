@@ -205,14 +205,14 @@ const Navbar = () => {
   return (
     <>
       {/* Top Navbar Header */}
-      <nav className="absolute top-0 w-full z-[100] flex items-center justify-between px-6 sm:px-12 md:px-20 py-6 text-sm font-medium tracking-wider text-white pointer-events-auto">
+      <nav className="absolute top-0 w-full z-[100] flex items-center justify-between px-6 sm:px-12 md:px-20 py-3.5 sm:py-4 text-sm font-medium tracking-wider text-white pointer-events-auto">
         {/* Left: Favicon Mark Logo */}
         <div className="flex items-center gap-3">
           <Link href="/" className="group flex items-center gap-3">
             <img
               src="/assets/logo/favicon.png"
               alt="Arrow Logo Icon"
-              className="h-10 sm:h-12 w-auto object-contain cursor-pointer transition-transform duration-300 group-hover:scale-105"
+              className="h-8 sm:h-9 md:h-10 w-auto object-contain cursor-pointer transition-transform duration-300 group-hover:scale-105"
             />
             <span className="hidden sm:inline-block font-semibold tracking-wider text-base text-zinc-100 uppercase">
               Arrow <span className="text-[#b89565] font-light">Consultants</span>
@@ -230,9 +230,9 @@ const Navbar = () => {
               setIsOpen((prev) => !prev);
             }}
             aria-label="Open navigation menu"
-            className="w-12 h-12 rounded-full border border-white/20 bg-black/40 hover:bg-[#b89565] active:bg-[#b89565] hover:border-[#b89565] hover:text-black text-white flex items-center justify-center transition-all duration-300 backdrop-blur-md cursor-pointer group shadow-sm active:scale-95 touch-manipulation select-none"
+            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-white/20 bg-black/40 hover:bg-[#b89565] active:bg-[#b89565] hover:border-[#b89565] hover:text-black text-white flex items-center justify-center transition-all duration-300 backdrop-blur-md cursor-pointer group shadow-sm active:scale-95 touch-manipulation select-none"
           >
-            <div className="flex flex-col gap-1 w-4 items-center pointer-events-none">
+            <div className="flex flex-col gap-1 w-3.5 sm:w-4 items-center pointer-events-none">
               <span className="w-full h-0.5 bg-current transition-all duration-300" />
               <span className="w-full h-0.5 bg-current transition-all duration-300" />
               <span className="w-full h-0.5 bg-current transition-all duration-300" />
