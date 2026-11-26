@@ -90,14 +90,14 @@ const Navbar = () => {
         <div className="absolute top-0 right-0 w-80 h-80 bg-[#b89565]/10 rounded-full blur-3xl pointer-events-none" />
 
         {/* Panel Header */}
-        <div className="relative z-10 shrink-0 flex items-center justify-between px-5 sm:pl-28 md:pl-32 sm:pr-14 pt-3 sm:pt-8 pb-1 sm:pb-3">
+        <div className="relative z-10 shrink-0 flex items-center justify-between px-5 sm:pl-28 md:pl-32 sm:pr-14 pt-4 sm:pt-8 pb-1 sm:pb-3">
           {/* Actual Logo Image */}
           <div className="flex items-center gap-3">
             <Link href="/" onClick={() => setIsOpen(false)}>
               <img
                 src="/assets/logo/arrow-logo.png"
                 alt="Arrow Structural Consultants Logo"
-                className="h-6 sm:h-11 w-auto object-contain cursor-pointer"
+                className="h-7 sm:h-11 w-auto object-contain cursor-pointer"
               />
             </Link>
           </div>
@@ -114,7 +114,7 @@ const Navbar = () => {
         </div>
 
         {/* Navigation Items List */}
-        <div className="relative z-10 flex-1 min-h-0 flex flex-col justify-center px-5 sm:pl-28 md:pl-32 sm:pr-14 py-1 sm:py-2 overflow-y-auto">
+        <div className="relative z-10 flex-1 min-h-0 flex flex-col justify-center px-5 sm:pl-28 md:pl-32 sm:pr-14 py-2 sm:py-2 overflow-y-auto">
           <div className="flex flex-col divide-y divide-[#b89565]/20">
             {navItems.map((item) => {
               const isActive = pathname === item.href;
@@ -128,12 +128,12 @@ const Navbar = () => {
                   onClick={() => setIsOpen(false)}
                   onMouseEnter={() => setHoveredId(item.id)}
                   onMouseLeave={() => setHoveredId(null)}
-                  className="group py-1.5 sm:py-3.5 flex items-center justify-between transition-all duration-300 cursor-pointer touch-manipulation"
+                  className="group py-2.5 sm:py-3.5 flex items-center justify-between transition-all duration-300 cursor-pointer touch-manipulation"
                 >
-                  <div className="flex items-baseline gap-2.5 sm:gap-6">
+                  <div className="flex items-baseline gap-3 sm:gap-6">
                     {/* Item Number */}
                     <span
-                      className={`text-[10px] sm:text-sm font-mono tracking-wider transition-colors duration-300 ${
+                      className={`text-xs sm:text-sm font-mono tracking-wider transition-colors duration-300 ${
                         isHighlighted ? 'text-[#b89565] font-semibold' : 'text-zinc-400'
                       }`}
                     >
@@ -143,7 +143,7 @@ const Navbar = () => {
                     {/* Title */}
                     <div>
                       <h2
-                        className={`text-base sm:text-3xl md:text-[30px] font-bold tracking-tight transition-all duration-300 leading-tight ${
+                        className={`text-xl sm:text-3xl md:text-[30px] font-bold tracking-tight transition-all duration-300 leading-tight ${
                           isHighlighted ? 'text-[#b89565]' : 'text-zinc-900 group-hover:text-zinc-700'
                         }`}
                         style={{ fontFamily: "'Montserrat', sans-serif" }}
@@ -156,19 +156,19 @@ const Navbar = () => {
                   {/* Right Status Badge / Arrow Button */}
                   <div className="flex items-center gap-2 sm:gap-3">
                     {isActive && (
-                      <span className="text-[9px] sm:text-[10px] font-bold tracking-widest px-1.5 sm:px-2 py-0.5 rounded border border-[#b89565]/40 text-[#b89565] uppercase bg-[#b89565]/5">
+                      <span className="text-[9px] sm:text-[10px] font-bold tracking-widest px-2 py-0.5 rounded border border-[#b89565]/40 text-[#b89565] uppercase bg-[#b89565]/5">
                         ACTIVE
                       </span>
                     )}
 
                     <div
-                      className={`w-5 h-5 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all duration-300 ${
+                      className={`w-6 h-6 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all duration-300 ${
                         isHighlighted
                           ? 'border border-[#b89565] text-[#b89565] bg-[#b89565]/10'
                           : 'border border-zinc-200/90 text-zinc-400 bg-white/70 group-hover:border-[#b89565]/40 group-hover:text-zinc-600'
                       }`}
                     >
-                      <ArrowUpRight className="w-2.5 h-2.5 sm:w-4 sm:h-4" />
+                      <ArrowUpRight className="w-3 h-3 sm:w-4 sm:h-4" />
                     </div>
                   </div>
                 </Link>
@@ -178,13 +178,13 @@ const Navbar = () => {
         </div>
 
         {/* Panel Footer / Inquiry Card */}
-        <div className="relative z-10 shrink-0 px-5 sm:pl-28 md:pl-32 sm:pr-14 pb-5 sm:pb-8 pt-1">
-          <div className="bg-white/95 border border-zinc-200/80 rounded-xl sm:rounded-2xl p-2.5 sm:p-5 flex items-center justify-between gap-2 sm:gap-3 shadow-xs">
+        <div className="relative z-10 shrink-0 px-5 sm:pl-28 md:pl-32 sm:pr-14 pb-5 sm:pb-8 pt-2">
+          <div className="bg-white/95 border border-zinc-200/80 rounded-xl sm:rounded-2xl p-3 sm:p-5 flex items-center justify-between gap-3 shadow-xs">
             <div className="min-w-0 pr-1">
               <p className="text-[9px] sm:text-[10px] font-semibold text-[#b89565] uppercase tracking-widest truncate">
                 CONSULTANCY INQUIRY
               </p>
-              <h4 className="text-[11px] sm:text-sm font-bold text-zinc-900 mt-0.5 whitespace-nowrap">
+              <h4 className="text-xs sm:text-sm font-bold text-zinc-900 mt-0.5 whitespace-nowrap">
                 Let&apos;s Build A Better Tomorrow
               </h4>
             </div>
@@ -192,7 +192,7 @@ const Navbar = () => {
             <Link
               href="/contact"
               onClick={() => setIsOpen(false)}
-              className="shrink-0 inline-flex items-center justify-center px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-lg sm:rounded-xl bg-[#b89565] hover:bg-[#a37e50] text-white text-[10px] sm:text-[11px] font-bold tracking-wider uppercase transition-colors duration-300 shadow-xs whitespace-nowrap cursor-pointer touch-manipulation"
+              className="shrink-0 inline-flex items-center justify-center px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg sm:rounded-xl bg-[#b89565] hover:bg-[#a37e50] text-white text-[10px] sm:text-[11px] font-bold tracking-wider uppercase transition-colors duration-300 shadow-xs whitespace-nowrap cursor-pointer touch-manipulation"
             >
               CONTACT US
             </Link>
