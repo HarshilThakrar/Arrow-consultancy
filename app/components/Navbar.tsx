@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArrowUpRight, X } from 'lucide-react';
@@ -24,72 +25,52 @@ const navItems: NavItem[] = [
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Prevent background scroll when menu is open
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
+      document.body.style.touchAction = 'none';
     } else {
       document.body.style.overflow = 'unset';
+      document.body.style.touchAction = 'unset';
     }
     return () => {
       document.body.style.overflow = 'unset';
+      document.body.style.touchAction = 'unset';
     };
   }, [isOpen]);
 
-  return (
+  const drawerContent = (
     <>
-      {/* Top Navbar Header */}
-      <nav className="absolute top-0 w-full z-40 flex items-center justify-between pl-8 sm:pl-16 md:pl-20 pr-8 sm:pr-14 py-7 text-sm font-medium tracking-wider text-white">
-        {/* Left: Favicon Mark Logo */}
-        <div className="flex items-center gap-3">
-          <Link href="/" className="group flex items-center gap-3">
-            <img
-              src="/assets/logo/favicon.png"
-              alt="Arrow Logo Icon"
-              className="h-10 sm:h-12 w-auto object-contain cursor-pointer transition-transform duration-300 group-hover:scale-105"
-            />
-            <span className="hidden sm:inline-block font-semibold tracking-wider text-base text-zinc-100 uppercase">
-              Arrow <span className="text-[#b89565] font-light">Consultants</span>
-            </span>
-          </Link>
-        </div>
-
-        {/* Right side: 3-line Hamburger Menu Toggle Button */}
-        <div className="flex items-center gap-4">
-          <button
-            onClick={() => setIsOpen(true)}
-            aria-label="Open navigation menu"
-            className="w-11 h-11 rounded-full border border-white/20 bg-black/40 hover:bg-[#b89565] hover:border-[#b89565] hover:text-black text-white flex items-center justify-center transition-all duration-300 backdrop-blur-md cursor-pointer group shadow-sm hover:scale-105"
-          >
-            <div className="flex flex-col gap-1 w-4 items-center">
-              <span className="w-full h-0.5 bg-current transition-all duration-300" />
-              <span className="w-full h-0.5 bg-current transition-all duration-300" />
-              <span className="w-full h-0.5 bg-current transition-all duration-300" />
-            </div>
-          </button>
-        </div>
-      </nav>
-
       {/* Fullscreen Overlay Backdrop */}
       <div
-        className={`fixed inset-0 z-50 transition-all duration-700 ease-in-out ${
+        className={`fixed inset-0 z-[99998] transition-opacity duration-500 ease-in-out ${
           isOpen
-            ? 'opacity-100 pointer-events-auto bg-black/40 backdrop-blur-lg'
+            ? 'opacity-100 pointer-events-auto bg-black/60 backdrop-blur-md'
             : 'opacity-0 pointer-events-none bg-black/0 backdrop-blur-none'
         }`}
         onClick={() => setIsOpen(false)}
+        aria-hidden="true"
       />
 
       {/* Curved Drawer Panel */}
-      <div
-        className={`fixed top-0 right-0 bottom-0 z-50 h-screen w-full sm:w-[85vw] md:w-[68vw] lg:w-[50vw] xl:w-[45vw] bg-[#fbf9f6] text-zinc-900 shadow-[-30px_0_70px_rgba(0,0,0,0.5)] transition-transform duration-700 cubic-bezier(0.16, 1, 0.3, 1) flex flex-col justify-between overflow-hidden ${
-          isOpen ? 'translate-x-0' : 'translate-x-full'
+      <aside
+        role="dialog"
+        aria-modal="true"
+        aria-label="Navigation drawer"
+        className={`fixed top-0 right-0 bottom-0 z-[99999] h-screen w-full sm:w-[85vw] md:w-[68vw] lg:w-[50vw] xl:w-[45vw] bg-[#fbf9f6] text-zinc-900 shadow-[-30px_0_70px_rgba(0,0,0,0.5)] transition-transform duration-500 ease-out flex flex-col justify-between overflow-hidden ${
+          isOpen ? 'translate-x-0' : 'translate-x-full pointer-events-none'
         }`}
         style={{
-          borderTopLeftRadius: '140px',
-          borderBottomLeftRadius: '140px',
+          borderTopLeftRadius: 'clamp(0px, 15vw, 140px)',
+          borderBottomLeftRadius: 'clamp(0px, 15vw, 140px)',
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -109,30 +90,31 @@ const Navbar = () => {
         <div className="absolute top-0 right-0 w-80 h-80 bg-[#b89565]/10 rounded-full blur-3xl pointer-events-none" />
 
         {/* Panel Header */}
-        <div className="relative z-10 flex items-center justify-between pl-20 sm:pl-28 md:pl-32 pr-8 sm:pr-14 pt-8 pb-3">
+        <div className="relative z-10 flex items-center justify-between px-6 sm:pl-28 md:pl-32 sm:pr-14 pt-8 pb-3">
           {/* Actual Logo Image */}
           <div className="flex items-center gap-3">
             <Link href="/" onClick={() => setIsOpen(false)}>
               <img
                 src="/assets/logo/arrow-logo.png"
                 alt="Arrow Structural Consultants Logo"
-                className="h-10 sm:h-11 w-auto object-contain cursor-pointer"
+                className="h-9 sm:h-11 w-auto object-contain cursor-pointer"
               />
             </Link>
           </div>
 
           {/* Close Button */}
           <button
+            type="button"
             onClick={() => setIsOpen(false)}
-            className="flex items-center gap-1.5 px-3 py-1 rounded-full border border-zinc-200/90 hover:border-[#b89565] bg-white hover:bg-[#b89565] hover:text-white text-zinc-600 text-[11px] font-semibold tracking-wider uppercase transition-all duration-300 shadow-2xs cursor-pointer group"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-zinc-200/90 hover:border-[#b89565] bg-white hover:bg-[#b89565] hover:text-white text-zinc-600 text-[11px] font-semibold tracking-wider uppercase transition-all duration-300 shadow-2xs cursor-pointer group touch-manipulation"
           >
             <span>CLOSE</span>
-            <X className="w-3 h-3 transition-transform duration-300 group-hover:rotate-90" />
+            <X className="w-3.5 h-3.5 transition-transform duration-300 group-hover:rotate-90" />
           </button>
         </div>
 
         {/* Navigation Items List */}
-        <div className="relative z-10 flex-1 flex flex-col justify-center pl-20 sm:pl-28 md:pl-32 pr-8 sm:pr-14 py-2 overflow-y-auto">
+        <div className="relative z-10 flex-1 flex flex-col justify-center px-6 sm:pl-28 md:pl-32 sm:pr-14 py-2 overflow-y-auto">
           <div className="flex flex-col divide-y divide-[#b89565]/20">
             {navItems.map((item) => {
               const isActive = pathname === item.href;
@@ -146,7 +128,7 @@ const Navbar = () => {
                   onClick={() => setIsOpen(false)}
                   onMouseEnter={() => setHoveredId(item.id)}
                   onMouseLeave={() => setHoveredId(null)}
-                  className="group py-3 sm:py-3.5 flex items-center justify-between transition-all duration-300 cursor-pointer"
+                  className="group py-3 sm:py-3.5 flex items-center justify-between transition-all duration-300 cursor-pointer touch-manipulation"
                 >
                   <div className="flex items-baseline gap-4 sm:gap-6">
                     {/* Item Number */}
@@ -196,7 +178,7 @@ const Navbar = () => {
         </div>
 
         {/* Panel Footer / Inquiry Card */}
-        <div className="relative z-10 pl-20 sm:pl-28 md:pl-32 pr-8 sm:pr-14 pb-8 pt-2">
+        <div className="relative z-10 px-6 sm:pl-28 md:pl-32 sm:pr-14 pb-8 pt-2">
           <div className="bg-white/95 border border-zinc-200/80 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs">
             <div>
               <p className="text-[10px] font-semibold text-[#b89565] uppercase tracking-widest">
@@ -210,13 +192,53 @@ const Navbar = () => {
             <Link
               href="/contact"
               onClick={() => setIsOpen(false)}
-              className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#b89565] hover:bg-[#a37e50] text-white text-[11px] font-bold tracking-wider uppercase transition-colors duration-300 shadow-xs whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#b89565] hover:bg-[#a37e50] text-white text-[11px] font-bold tracking-wider uppercase transition-colors duration-300 shadow-xs whitespace-nowrap cursor-pointer touch-manipulation"
             >
               CONTACT US
             </Link>
           </div>
         </div>
-      </div>
+      </aside>
+    </>
+  );
+
+  return (
+    <>
+      {/* Top Navbar Header */}
+      <nav className="absolute top-0 w-full z-[100] flex items-center justify-between px-6 sm:px-12 md:px-20 py-6 text-sm font-medium tracking-wider text-white pointer-events-auto">
+        {/* Left: Favicon Mark Logo */}
+        <div className="flex items-center gap-3">
+          <Link href="/" className="group flex items-center gap-3">
+            <img
+              src="/assets/logo/favicon.png"
+              alt="Arrow Logo Icon"
+              className="h-10 sm:h-12 w-auto object-contain cursor-pointer transition-transform duration-300 group-hover:scale-105"
+            />
+            <span className="hidden sm:inline-block font-semibold tracking-wider text-base text-zinc-100 uppercase">
+              Arrow <span className="text-[#b89565] font-light">Consultants</span>
+            </span>
+          </Link>
+        </div>
+
+        {/* Right side: 3-line Hamburger Menu Toggle Button */}
+        <div className="flex items-center gap-4">
+          <button
+            type="button"
+            onClick={() => setIsOpen(true)}
+            aria-label="Open navigation menu"
+            className="w-12 h-12 rounded-full border border-white/20 bg-black/40 hover:bg-[#b89565] active:bg-[#b89565] hover:border-[#b89565] hover:text-black text-white flex items-center justify-center transition-all duration-300 backdrop-blur-md cursor-pointer group shadow-sm active:scale-95 touch-manipulation"
+          >
+            <div className="flex flex-col gap-1 w-4 items-center pointer-events-none">
+              <span className="w-full h-0.5 bg-current transition-all duration-300" />
+              <span className="w-full h-0.5 bg-current transition-all duration-300" />
+              <span className="w-full h-0.5 bg-current transition-all duration-300" />
+            </div>
+          </button>
+        </div>
+      </nav>
+
+      {/* Render drawer directly into document.body to break out of all parent stacking contexts & GSAP transforms */}
+      {mounted && typeof document !== 'undefined' ? createPortal(drawerContent, document.body) : null}
     </>
   );
 };
