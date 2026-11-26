@@ -127,9 +127,9 @@ export default function AboutPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="lg:col-span-7"
+              className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left"
             >
-              <div className="flex items-center gap-3 mb-4">
+              <div className="flex items-center justify-center lg:justify-start gap-3 mb-4">
                 <span className="text-xs font-bold tracking-[0.2em] text-[#a07c48] uppercase">
                   OUR STORY
                 </span>
@@ -140,19 +140,19 @@ export default function AboutPage() {
                 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-zinc-950 tracking-tight leading-[1.15] mb-6"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
-                A Journey Built <br />
+                A Journey Built <br className="hidden sm:inline" />
                 <span className="text-[#a07c48]">on Purpose.</span>
               </h2>
 
-              <p className="text-zinc-700 text-sm sm:text-base leading-relaxed mb-4 font-normal text-justify">
+              <p className="text-zinc-700 text-sm sm:text-base leading-relaxed mb-4 font-normal text-center lg:text-justify">
                 Established in the year 2017 and based in Pune, Arrow Structural Consultants is one of India&apos;s leading structural consulting firms. We manage every facet of structural engineering &mdash; from concept analysis and finite-element modeling to high-precision drafting and peer review.
               </p>
 
-              <p className="text-zinc-700 text-sm sm:text-base leading-relaxed mb-4 font-normal text-justify">
+              <p className="text-zinc-700 text-sm sm:text-base leading-relaxed mb-4 font-normal text-center lg:text-justify">
                 We are committed to raising industry benchmarks across residential, commercial, industrial, high-rise towers, pre-engineered buildings (PEB), earth-retaining structures, and post-tensioning. Having successfully completed over <strong className="text-zinc-950 font-bold">200+ projects</strong> across India covering a total area of <strong className="text-zinc-950 font-bold">10 million sq. ft.</strong>, we continue to set new standards of excellence.
               </p>
 
-              <p className="text-zinc-700 text-sm sm:text-base leading-relaxed font-normal text-justify">
+              <p className="text-zinc-700 text-sm sm:text-base leading-relaxed font-normal text-center lg:text-justify">
                 At Arrow, we believe that true structural engineering requires creativity, rigorous analysis, and a touch of technical genius to create exciting, durable, and cost-effective structures that exceed expectations.
               </p>
             </motion.div>
