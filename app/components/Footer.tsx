@@ -105,8 +105,8 @@ const Footer = () => {
                 { title: 'Home', href: '/' },
                 { title: 'About Us', href: '/about' },
                 { title: 'Services', href: '/services' },
-                { title: 'Industries', href: '/services' },
                 { title: 'Projects', href: '/projects' },
+                { title: 'Clients', href: '/clients' },
                 { title: 'Careers', href: '/career' },
                 { title: 'Contact Us', href: '/contact' },
               ].map((item) => (
@@ -135,22 +135,25 @@ const Footer = () => {
               <div className="w-8 h-[2px] bg-[#b89565] mt-2" />
             </div>
 
-            <ul className="space-y-2.5 text-xs sm:text-[13px] text-zinc-600 font-medium flex flex-col items-center md:items-start">
+            <ul className="space-y-2 text-xs sm:text-[13px] text-zinc-600 font-medium flex flex-col items-center md:items-start">
               {[
-                'Structural Consultancy',
-                'Post-Tensioning Solutions',
-                'Design & Analysis',
-                'Value Engineering',
-                'Construction Support',
-                'Technical Advisory',
+                { title: 'RCC Design', href: '/services' },
+                { title: 'Steel Design', href: '/services' },
+                { title: 'Structural Auditing', href: '/services' },
+                { title: 'Post-Tensioning Structures', href: '/services' },
+                { title: 'High-Rise Buildings', href: '/services' },
+                { title: 'Earthquake Resilient Design', href: '/services' },
+                { title: 'Industrial Project Design', href: '/services' },
+                { title: 'Earth Retaining Structures', href: '/services' },
+                { title: 'Proof Checking & Peer Review', href: '/services' },
               ].map((service) => (
-                <li key={service}>
+                <li key={service.title}>
                   <Link 
-                    href="/services" 
+                    href={service.href} 
                     className="inline-flex items-center gap-1.5 group hover:text-[#a07c48] transition-colors"
                   >
                     <ChevronRight className="w-3.5 h-3.5 text-[#b89565] transition-transform duration-200 group-hover:translate-x-1" />
-                    <span>{service}</span>
+                    <span>{service.title}</span>
                   </Link>
                 </li>
               ))}
