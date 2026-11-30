@@ -318,7 +318,7 @@ export default function ContactPage() {
                 </div>
 
                 <a
-                  href="https://maps.google.com/?q=Jay+Ganesh+Samrajya+Spine+Road+Bhosari+Pune"
+                  href="https://maps.google.com/?q=Arrow+Structural+Consultants,+G-126,+Jay+Ganesh+Samrajya,+Spine+Rd,+Bhosari,+Pimpri-Chinchwad,+Pune,+Maharashtra+411039"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#b89565] to-[#a07c48] hover:from-[#a07c48] hover:to-[#8d6935] text-white text-xs font-bold uppercase tracking-wider transition-all shadow-md shadow-[#b89565]/20 hover:scale-[1.02] shrink-0"
@@ -331,8 +331,8 @@ export default function ContactPage() {
               {/* Responsive Embedded Google Map */}
               <div className="relative w-full h-[360px] sm:h-[420px] rounded-2xl overflow-hidden border border-[#b89565]/20 shadow-inner bg-zinc-100">
                 <iframe
-                  title="Arrow Structural Consultancy Office Location"
-                  src="https://maps.google.com/maps?q=Jay+Ganesh+Samrajya,+Spine+Rd,+Bhosari,+Pimpri-Chinchwad,+Maharashtra+411039&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                  title="Arrow Structural Consultants Registered Office"
+                  src="https://maps.google.com/maps?q=Arrow+Structural+Consultants,+Jay+Ganesh+Samrajya,+Spine+Rd,+Bhosari,+Pimpri-Chinchwad,+Maharashtra+411039&t=&z=16&ie=UTF8&iwloc=&output=embed"
                   className="w-full h-full border-0"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
