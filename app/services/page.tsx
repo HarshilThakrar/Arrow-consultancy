@@ -391,22 +391,19 @@ export default function ServicesPage() {
                           transition={{ duration: 0.3 }}
                           className="lg:hidden overflow-hidden mt-2 mb-3 bg-[#faf8f5] border border-[#b89565]/35 rounded-2xl p-4 shadow-sm"
                         >
-                          {/* Image Banner */}
-                          <div className="relative w-full h-44 rounded-xl overflow-hidden mb-3 border border-[#b89565]/20 bg-zinc-900">
-                            <img
-                              src={service.image}
-                              alt={service.title}
-                              className="w-full h-full object-cover"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                            <div className="absolute bottom-2.5 left-3 text-white">
-                              <span className="text-[10px] font-mono tracking-wider text-[#e5c58a] uppercase block">
+                          {/* Header Title & Code Standard */}
+                          <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#b89565]/20">
+                            <div>
+                              <span className="text-[10px] font-mono tracking-wider text-[#a07c48] uppercase block font-semibold">
                                 {service.codeStandard}
                               </span>
-                              <h5 className="text-base font-bold text-white uppercase">
+                              <h5 className="text-base font-bold text-zinc-900 uppercase">
                                 {service.title}
                               </h5>
                             </div>
+                            <span className="px-2.5 py-1 rounded-full bg-[#b89565]/10 text-[#a07c48] text-[10px] font-mono font-bold">
+                              {service.number}
+                            </span>
                           </div>
 
                           {/* Full Description */}
@@ -481,30 +478,16 @@ export default function ServicesPage() {
                   {/* Subtle Ambient Golden Glow */}
                   <div className="absolute -top-16 -right-16 w-48 h-48 bg-[#ffe5b4]/30 rounded-full blur-3xl pointer-events-none" />
 
-                  {/* Top Image Header Banner */}
-                  <div className="relative w-full h-56 sm:h-64 rounded-2xl overflow-hidden mb-6 border border-[#b89565]/25 shadow-sm bg-zinc-900">
-                    <img
-                      src={activeService.image}
-                      alt={activeService.title}
-                      className="w-full h-full object-cover filter contrast-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-
-                    {/* Number Badge Tag */}
-                    <div className="absolute top-4 left-4 flex items-center gap-2">
-                      <span className="px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-[#a07c48] text-xs font-mono font-bold uppercase tracking-wider border border-[#b89565]/40 shadow-xs flex items-center gap-1.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#b89565] animate-pulse" />
-                        {activeService.number} &bull; {activeService.codeStandard}
-                      </span>
-                    </div>
-
-                    {/* Bottom Title on Image */}
-                    <div className="absolute bottom-4 left-4 right-4 text-white">
-                      <span className="text-[11px] font-mono tracking-widest text-[#e5c58a] uppercase block mb-1">
-                        ENGINEERING SPECIFICATION
-                      </span>
+                  {/* Header Title & Code Standard */}
+                  <div className="pb-5 mb-6 border-b border-[#b89565]/20 flex items-start justify-between">
+                    <div>
+                      <div className="flex items-center gap-2 mb-2">
+                        <span className="px-3 py-1 rounded-full bg-[#b89565]/10 text-[#a07c48] text-xs font-mono font-bold uppercase tracking-wider border border-[#b89565]/30">
+                          DISCIPLINE {activeService.number} &bull; {activeService.codeStandard}
+                        </span>
+                      </div>
                       <h3 
-                        className="text-2xl sm:text-3xl font-bold tracking-tight uppercase leading-tight"
+                        className="text-3xl sm:text-4xl font-bold tracking-tight uppercase leading-tight text-zinc-950"
                         style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                       >
                         {activeService.title}
