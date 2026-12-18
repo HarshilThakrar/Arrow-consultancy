@@ -492,7 +492,7 @@ export default function CareersPage() {
                       location: "Ahmedabad, Gujarat",
                       experience: "Any",
                       salaryRange: "Competitive",
-                      description: "Open application for structural engineering, BIM modeling, site execution, and project management roles at Arrow Consultancy.",
+                      description: "Open application for structural engineering, BIM modeling, site execution, and project management roles at Arrow Structural Consultants.",
                       responsibilities: [],
                       requirements: [],
                     })}

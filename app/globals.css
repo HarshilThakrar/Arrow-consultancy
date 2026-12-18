@@ -60,11 +60,11 @@ body {
 }
 
 .animate-marquee-left {
-  animation: marqueeLeft 35s linear infinite;
+  animation: marqueeLeft 90s linear infinite;
 }
 
 .animate-marquee-right {
-  animation: marqueeRight 35s linear infinite;
+  animation: marqueeRight 90s linear infinite;
 }
 
 /* Luxury Canva & Pinterest Golden Animations & Effects */

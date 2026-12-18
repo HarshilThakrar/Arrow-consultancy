@@ -67,7 +67,7 @@ const CTASection = () => {
 
             {/* Description */}
             <p className="text-zinc-600 text-sm sm:text-base md:text-[17px] leading-relaxed mb-8 font-normal max-w-xl mx-auto lg:mx-0">
-              From concept to construction, Arrow Consultancy is here to turn your vision into a well-designed, functional, and lasting space.
+              From concept to construction, Arrow Structural Consultants is here to turn your vision into a well-designed, functional, and lasting space.
             </p>
 
             {/* 3 Value Badges */}
@@ -154,7 +154,7 @@ const CTASection = () => {
           <div className="lg:col-span-5 relative flex items-center justify-center">
             <div className="relative w-full overflow-hidden rounded-2xl group">
               <img 
-                src="/assets/CTA-section.jpg" 
+                src="/assets/CTA-section.jpeg" 
                 alt="Modern Architectural Villa & Structural Wireframe" 
                 className="w-full h-auto object-cover transform transition-transform duration-700 group-hover:scale-105"
               />

@@ -1,10 +1,16 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: "export",
+  trailingSlash: true,
   allowedDevOrigins: ["192.168.29.193", "localhost", "127.0.0.1"],
   images: {
     unoptimized: true,
     remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "admin.arrowasc.com",
+      },
       {
         protocol: "http",
         hostname: "127.0.0.1",
@@ -18,10 +24,6 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "images.unsplash.com",
-      },
-      {
-        protocol: "https",
-        hostname: "admin.unifiedpts.com",
       },
     ],
   },

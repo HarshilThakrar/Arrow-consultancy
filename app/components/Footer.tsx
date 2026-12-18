@@ -36,7 +36,7 @@ const Footer = () => {
               <div className="flex items-center justify-center md:justify-start gap-3">
                 <img 
                   src="/assets/logo/arrow-logo.png" 
-                  alt="Arrow Consultancy Logo" 
+                  alt="Arrow Structural Consultants Logo" 
                   className="h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
@@ -178,8 +178,8 @@ const Footer = () => {
                 <div className="w-8 h-8 rounded-lg bg-white border border-[#b89565]/40 flex items-center justify-center text-[#a07c48] shrink-0 shadow-2xs">
                   <Phone className="w-3.5 h-3.5" />
                 </div>
-                <a href="tel:+919624803791" className="hover:text-[#a07c48] transition-colors font-medium text-zinc-800">
-                  +91 96248 03791
+                <a href="tel:+918484881306" className="hover:text-[#a07c48] transition-colors font-medium text-zinc-800">
+                  +91 8484881306
                 </a>
               </div>
 
@@ -188,8 +188,8 @@ const Footer = () => {
                 <div className="w-8 h-8 rounded-lg bg-white border border-[#b89565]/40 flex items-center justify-center text-[#a07c48] shrink-0 shadow-2xs">
                   <Mail className="w-3.5 h-3.5" />
                 </div>
-                <a href="mailto:design@arrowasc.com" className="hover:text-[#a07c48] transition-colors font-medium text-zinc-800">
-                  design@arrowasc.com
+                <a href="mailto:contact@arrowasc.com" className="hover:text-[#a07c48] transition-colors font-medium text-zinc-800">
+                  contact@arrowasc.com
                 </a>
               </div>
 
@@ -199,7 +199,7 @@ const Footer = () => {
                   <MapPin className="w-3.5 h-3.5" />
                 </div>
                 <span className="leading-relaxed font-normal text-zinc-600 max-w-xs text-center md:text-left">
-                  G-126, Jay Ganesh Samrajya, Spine Rd, near Pune - Nashik Highway, Sector No. 3, Bhosari, Pimpri-Chinchwad, Maharashtra 411039
+                  Office No. G126 &amp; G127, G Wing, First Floor, Jay Ganesh Samrajya, Spine Rd, near Pune - Nashik Highway, Sector No. 3, Bhosari, Pimpri-Chinchwad, Maharashtra 411039
                 </span>
               </div>
             </div>
@@ -244,7 +244,7 @@ const Footer = () => {
         {/* 4. Bottom Copyright, Created By & Legal Links */}
         <div className="pt-4 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-zinc-500 font-medium">
           <p className="text-center md:text-left">
-            &copy; {new Date().getFullYear()} Arrow Structural Consultancy. All Rights Reserved.
+            &copy; {new Date().getFullYear()} Arrow Structural Consultants. All Rights Reserved.
           </p>
 
           {/* Center: Created By Zeowl Infotech */}
